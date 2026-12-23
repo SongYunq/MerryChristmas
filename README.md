@@ -1,6 +1,21 @@
-# 安装教程
+<p align="center">
+  <img src="./sketch-tree/dist/tree-gold-banner.svg" width="100%" alt="深色版画金丝动态手绘圣诞树 Merry Christmas 不用劳烦你做形策了!!">
+</p>
 
-**[下载 MerryChristmas v1.2.0（ZIP）](https://github.com/SongYunq/MerryChristmas/releases/download/v1.2.0/MerryChristmas-v1.2.0.zip)**　·　[查看最新版](https://github.com/SongYunq/MerryChristmas/releases/latest)
+<p align="center">
+  <a href="https://github.com/SongYunq/MerryChristmas/releases/download/v1.2.0/MerryChristmas-v1.2.0.zip"><img src="./sketch-tree/dist/badge-download.svg" height="40" alt="下载 MerryChristmas v1.2.0 (ZIP)"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/SongYunq/MerryChristmas/releases/latest"><img src="./sketch-tree/dist/badge-releases.svg" height="40" alt="查看最新版"></a>
+</p>
+
+<p align="center">
+  <img src="./sketch-tree/dist/tutorial-card.svg" width="100%" alt="安装教程与使用方法">
+</p>
+
+<details>
+<summary>纯文本版安装步骤（方便复制 chrome://extensions/）</summary>
+
+<br>
 
 如果已安装旧版，请先停用旧版，避免两个版本同时运行。
 
@@ -12,3 +27,5 @@
 看到工具栏上出现 MerryChristmas 图标，就安装好了。
 
 **使用方法**　在允许自动操作的自测页面上，等题目加载完成后，点击工具栏中的 MerryChristmas 图标，选择「启动自测」即可。
+
+</details>

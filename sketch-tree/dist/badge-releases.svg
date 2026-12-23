@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 40" width="156" height="40" role="img" aria-label="查看最新版">
+  <title>查看最新版</title>
+  <rect x="0.75" y="0.75" width="154.5" height="38.5" rx="19.25" fill="#040406" stroke="#e6c36e" stroke-opacity="0.34" stroke-width="1.2"/>
+  <path d="M36.5,20.5L31.1,21.3L29.4,28.8L28.7,21.1L23.5,19.5L28.9,18.7L30.6,11.2L31.3,18.9Z" fill="#e6c36e" opacity="0.92"/>
+  <text x="89" y="25" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#e8e2d5" letter-spacing="0.4">查看最新版</text>
+</svg>

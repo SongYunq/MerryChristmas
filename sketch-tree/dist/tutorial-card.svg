@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 748" width="1800" height="748" role="img" aria-label="安装教程与使用方法">
+  <title>安装教程与使用方法</title>
+  <defs>
+    <linearGradient id="goldRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.54"/>
+      <stop offset="38%" stop-color="#e6c36e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="subRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1800" height="748" rx="26" fill="#040406"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif">
+    <!-- Title row -->
+    <path d="M147.6,82.8L137.8,84.0L134.9,97.6L134.0,83.8L124.4,81.2L134.2,80.0L137.1,66.4L138.0,80.2Z" fill="#e6c36e" opacity="0.92"/>
+    <text x="168" y="96" font-size="41" font-weight="600" fill="#f2efe7" letter-spacing="1.4">安装教程</text>
+    <line x1="120" y1="134" x2="1680" y2="134" stroke="url(#goldRule)" stroke-width="1.4"/>
+
+    <!-- Upgrade notice -->
+    <text x="120" y="190" font-size="25" fill="#aba498" letter-spacing="0.3">如果已安装旧版，请先停用旧版，避免两个版本同时运行。</text>
+
+    <!-- Steps 01 - 04 -->
+    <g font-size="27">
+      <text x="120" y="264" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25" font-weight="600" fill="#e6c36e" opacity="0.92">01</text>
+      <text x="188" y="264" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">解压安装包。</tspan><tspan dx="4">把解压后的</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25">MerryChristmas</tspan><tspan dx="8">文件夹放在固定位置，安装后请保留它。</tspan></text>
+
+      <text x="120" y="336" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25" font-weight="600" fill="#e6c36e" opacity="0.92">02</text>
+      <text x="188" y="336" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">开启开发者模式。</tspan><tspan dx="4">在桌面版 Chrome 的地址栏输入</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25">chrome://extensions/</tspan><tspan dx="8">并按回车，打开右上角的「开发者模式」。</tspan></text>
+
+      <text x="120" y="408" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25" font-weight="600" fill="#e6c36e" opacity="0.92">03</text>
+      <text x="188" y="408" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">加载插件。</tspan><tspan dx="4">点击「加载已解压的扩展程序」，选中</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25">MerryChristmas</tspan><tspan dx="8">文件夹。打开这个文件夹就能看到</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25">manifest.json</tspan><tspan>。</tspan></text>
+
+      <text x="120" y="480" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25" font-weight="600" fill="#e6c36e" opacity="0.92">04</text>
+      <text x="188" y="480" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">固定到工具栏。</tspan><tspan dx="4">点击 Chrome 工具栏上的拼图图标，再点击</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25">MerryChristmas</tspan><tspan dx="8">旁的图钉。</tspan></text>
+    </g>
+
+    <!-- Bottom divider & finish note -->
+    <line x1="120" y1="538" x2="1680" y2="538" stroke="url(#subRule)" stroke-width="1.2"/>
+    <text x="120" y="590" font-size="26" fill="#ebe5da"><tspan>看到工具栏上出现</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="24">MerryChristmas</tspan><tspan dx="8">图标，就安装好了。</tspan></text>
+
+    <!-- Usage callout -->
+    <rect x="120" y="624" width="1560" height="72" rx="12" fill="#0d0e13"/>
+    <rect x="120" y="624" width="4.5" height="72" rx="2.25" fill="#e6c36e" opacity="0.90"/>
+    <text x="156" y="669" font-size="24" fill="#d9d3c8"><tspan fill="#e6c36e" font-weight="600" letter-spacing="0.6">使用方法</tspan><tspan dx="28">在允许自动操作的自测页面上，等题目加载完成后，点击工具栏中的</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="23">MerryChristmas</tspan><tspan dx="8">图标，选择「启动自测」即可。</tspan></text>
+  </g>
+</svg>
