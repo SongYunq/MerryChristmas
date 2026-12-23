@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MerryChristmas</title>
+<link rel="stylesheet" href="popup.css">
+<script src="popup.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span>Merry</span>Christmas</h1>
+  <span id="tag">检查中</span>
+</header>
+<main>
+  <section aria-label="核对进度">
+    <div class="summary">
+      <div class="label">已核对题目</div>
+      <div class="amount"><strong id="done">0</strong><span class="slash">/</span>50</div>
+      <span id="current"></span>
+      <img class="tree" src="fir.svg" width="142" height="112" alt="">
+    </div>
+    <progress max="50" value="0" aria-label="已核对题目"></progress>
+    <p id="status" role="status">正在检查当前页面…</p>
+  </section>
+  <div class="data"><span>题库 <b>209</b> 题</span><span>单选 107</span><span>多选 102</span></div>
+  <button id="go" disabled>启动自测</button>
+  <p class="note">启动后会替换已有选择，网站可能自动保存。<br>助手不会点击交卷。</p>
+</main>
+</body>
+</html>

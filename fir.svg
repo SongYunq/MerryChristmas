@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="112" viewBox="0 0 142 112" fill="none">
+  <defs>
+    <path id="spark" d="M0-5Q.6-.6 4 0Q.6.6 0 5Q-.6.6-4 0Q-.6-.6 0-5Z"/>
+    <path id="bough" d="M0-21Q-9-4-24 8Q-14 12 0 12Q14 12 24 8Q9-4 0-21Z"/>
+  </defs>
+  <ellipse cx="73" cy="101" rx="54" ry="3.3" fill="#e5e9dc"/>
+  <g fill="#d3a247"><use href="#spark" x="24" y="45"/><use href="#spark" x="110" y="22"/><use href="#spark" x="126" y="62"/><circle cx="40" cy="24" r="1.6"/><circle cx="15" cy="76" r="1.5"/></g>
+  <g fill="#a1baab"><circle cx="116" cy="46" r="1.6"/><circle cx="35" cy="58" r="1.4"/><circle cx="51" cy="12" r="1.1"/><circle cx="99" cy="38" r="1.1"/><circle cx="132" cy="84" r="1.3"/></g>
+  <rect x="65" y="81" width="12" height="20" rx="2" fill="#94603a"/>
+  <use href="#bough" transform="translate(71 75) scale(1.57 1.36)" fill="#104535"/>
+  <use href="#bough" transform="translate(71 57) scale(1.25 1.32)" fill="#196149"/>
+  <use href="#bough" transform="translate(71 40) scale(.97 1.15)" fill="#277956"/>
+  <path d="m71 3 2.8 6 6.5.8-4.8 4.5 1.2 6.5-5.7-3.2-5.7 3.2 1.2-6.5-4.8-4.5 6.5-.8Z" fill="#d9a137"/>
+  <g fill="#f9d489"><circle cx="65" cy="40" r="2.7"/><circle cx="83" cy="62" r="3.2"/><circle cx="53" cy="78" r="2.7"/></g>
+  <g fill="#e5524f"><circle cx="60" cy="59" r="3.6"/><circle cx="78" cy="44" r="3"/><circle cx="74" cy="81" r="3.8"/></g>
+  <g fill="#fff6df"><circle cx="72" cy="31" r="1.5"/><circle cx="71" cy="65" r="1.6"/><circle cx="88" cy="78" r="1.7"/><circle cx="62" cy="85" r="1.4"/></g>
+  <path d="M34 87c-10-2-8-10-3-7 2 1 3 4 3 7Zm0 0c9-2 10-9 5-8-3 1-4 5-5 8Z" stroke="#b42c40" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="23" y="86" width="22" height="15" rx="1.5" fill="#b1253a"/><path d="M34 86v15M23 90h22" stroke="#ffe4b6" stroke-width="2.5"/>
+  <path d="M107 83c-13-4-9-12-4-8 3 3 3 5 4 8Zm0 0c13-3 10-13 5-8-3 2-4 5-5 8Z" stroke="#cc9037" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="94" y="82" width="26" height="19" rx="1.6" fill="#e6b55e"/><path d="M107 82v19M94 87h26" stroke="#a92035" stroke-width="3"/>
+</svg>
