@@ -374,7 +374,7 @@ async function buildBannerOnPage(pageTheme) {
   const badgeGap = 12;
   const badgesLeft = Math.round((pageW - (dlW + badgeGap + relW)) / 2);
   const tutTop = badgeTop + badgeH + 16;
-  const tutH = Math.round(colW * (748 / 1800)); // ~381px
+  const tutH = Math.round(colW * (798 / 1800)); // ~406px
   const pageH = tutTop + tutH + 34;
 
   const bannerRaw = await fs.readFile(bannerPath);

@@ -2200,6 +2200,7 @@ def write_gold_dark_svg(
         f'width="{CANVAS_W}" height="{CANVAS_H}" role="img" '
         f'aria-label="深色版画金丝动态手绘圣诞树 Merry Christmas {SUBTITLE_TEXT}">',
         f"  <title>Merry Christmas - {SUBTITLE_TEXT}</title>",
+        "  <!-- Original artwork & pure-CSS animation by SongYunq/MerryChristmas. Please credit the source when reusing. -->",
         "  <style><![CDATA[",
         *css_lines,
         "  ]]></style>",
@@ -2569,6 +2570,7 @@ def write_gold_banner_svg(
         f'width="{bw}" height="{bh}" role="img" '
         f'aria-label="宽银幕深色版画金丝动态手绘圣诞树 Merry Christmas {SUBTITLE_TEXT}">',
         f"  <title>Merry Christmas - {SUBTITLE_TEXT}</title>",
+        "  <!-- Original artwork & pure-CSS animation by SongYunq/MerryChristmas. Please credit the source when reusing. -->",
         "  <style><![CDATA[",
         *css_lines,
         "  ]]></style>",
@@ -2732,12 +2734,15 @@ def write_dark_gold_badges(out_dir: Path) -> tuple[Path, Path]:
 def write_tutorial_card_svg(out_dir: Path) -> Path:
     """Write matching obsidian-black (#040406) dark-mode installation tutorial SVG card."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    w, h, rx = 1800, 748, 26
+    w, h, rx = 1800, 798, 26
     font_stack = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
     mono_stack = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
     sp_poly = _sparkle_polygon(136.0, 82.0, 13.5, math.radians(4.0), pinch=0.20)
     sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in sp_poly) + "Z"
+
+    foot_sp_poly = _sparkle_polygon(128.0, 743.0, 7.2, math.radians(4.0), pinch=0.22)
+    foot_sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in foot_sp_poly) + "Z"
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="安装教程与使用方法">
   <title>安装教程与使用方法</title>
@@ -2785,6 +2790,10 @@ def write_tutorial_card_svg(out_dir: Path) -> Path:
     <rect x="120" y="624" width="1560" height="72" rx="12" fill="#0d0e13"/>
     <rect x="120" y="624" width="4.5" height="72" rx="2.25" fill="#e6c36e" opacity="0.90"/>
     <text x="156" y="669" font-size="24" fill="#d9d3c8"><tspan fill="#e6c36e" font-weight="600" letter-spacing="0.6">使用方法</tspan><tspan dx="28">在允许自动操作的自测页面上，等题目加载完成后，点击工具栏中的</tspan><tspan dx="8" fill="#f0d284" font-family="{mono_stack}" font-size="23">MerryChristmas</tspan><tspan dx="8">图标，选择「启动自测」即可。</tspan></text>
+
+    <!-- Artwork credit colophon -->
+    <path d="{foot_sp_d}" fill="#d8b768" opacity="0.72"/>
+    <text x="144" y="750" font-size="20" fill="#8e887d" letter-spacing="0.3"><tspan>顶部圣诞树与流金动效为纯代码原创绘制，喜欢可自取，复用或转载烦请注明来源：</tspan><tspan dx="4" fill="#d8b768" font-family="{mono_stack}" font-size="19" opacity="0.92">SongYunq/MerryChristmas</tspan></text>
   </g>
 </svg>
 """

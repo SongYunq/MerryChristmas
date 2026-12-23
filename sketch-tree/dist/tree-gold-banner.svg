@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1800 1100" width="1800" height="1100" role="img" aria-label="宽银幕深色版画金丝动态手绘圣诞树 Merry Christmas 不用劳烦你做形策了!!">
   <title>Merry Christmas - 不用劳烦你做形策了!!</title>
+  <!-- Original artwork & pure-CSS animation by SongYunq/MerryChristmas. Please credit the source when reusing. -->
   <style><![CDATA[
       /* 固定位置：仅亮度明暗呼吸 */
       @keyframes pulseGlowA { 0%,100% { opacity: 0.22; } 50% { opacity: 1.00; } }
