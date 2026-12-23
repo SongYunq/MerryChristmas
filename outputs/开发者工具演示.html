@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>开发者工具实测与练习</title><style>*{box-sizing:border-box}body{margin:0;color:#152e37;background:#f5f6f3;font:16px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}main,header,nav>div{max-width:840px;margin:auto;padding:0 20px}header{padding-top:38px;padding-bottom:18px}.meta,small{color:#146e65;font-size:14px;font-weight:600}h1{margin:.15em 0;font-size:clamp(28px,5vw,38px);line-height:1.35}h2,h3,.sectionTitle{font-weight:700;font-size:19px;line-height:1.65;margin:10px 0}p{margin:8px 0}nav{background:#f5f6f3f5;position:sticky;top:0;border-bottom:1px solid #d8e1de}nav>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}input,button,select{color:inherit;font:inherit;background:white;border:1px solid #b6c9c6;border-radius:8px;padding:7px 12px}input{min-width:132px;flex:1}button{cursor:pointer}button:hover,button.primary{background:#05665e;color:white}button:disabled{opacity:.4;cursor:default}article,section{border:1px solid #dbe5df;background:white;margin:18px 0;padding:clamp(16px,4vw,28px);border-radius:14px}ul{list-style:none;padding:0;margin:12px 0 0}li{display:flex;align-items:baseline;gap:14px;padding:6px 0}li b{color:#107368;font-size:15px}pre{font:14px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:10px;background:#15353c;color:#e7f6f2}code{color:#066459}summary{cursor:pointer;color:#05665e;font-weight:600}footer{padding:18px 0 45px;color:#51666b}@media print{nav,button,details{display:none}body{background:white;font-size:12pt}article{break-inside:avoid;border:none;border-bottom:1px solid #aaa;padding:12px 0;margin:0}h2{font-size:14pt}article[hidden]{display:none}}</style><body><header><small>Chrome DevTools　/　入门实测</small><h1>翻到下一题，浏览器要重新取数据吗？</h1><p>本次在原网页上观察了 49 次连续翻页。下方练习区使用已导出的本地副本，操作不会影响原网页。</p></header>
+<main><section><div class="meta">01　原网页上的观察</div><div role="heading" aria-level="2" class="sectionTitle">先看有没有新的网络请求</div>
+<p>在 Mac 上按 ⌘ + ⌥ + I，选择 <strong>Network</strong>。确认左上角正在录制，清空筛选框。先看全部类型，出现大量请求时再用 <strong>Fetch/XHR</strong> 缩小范围。</p>
+<p>这次从第 1 题翻到第 50 题，在第 1、2、10、27、50 题检查时，列表都显示 <code>Currently recording network activity</code>，没有出现请求条目。没有可供打开的 Response。</p>
+<p><strong>可以推断</strong>，这些翻页用到了浏览器已能访问的数据。原页首次加载时的请求没有被这次录制覆盖，无法确定数据是否一次下发、保存在哪里，或关闭浏览器后是否仍能使用。</p>
+<details><summary>上一次为什么卡在半道题？</summary><p>Sources 显示 <code>Paused on subtree modifications</code>。题目区域的 DOM 断点会在文字变化时让脚本暂停。此时新题型和旧题干可能同时显示。调试时可在 Sources → DOM breakpoints 中临时取消对应勾选，再按 F8 继续，等题号与题干一致后再读。</p></details></section>
+<section><div class="meta">02　原网页上的提取方法</div><div role="heading" aria-level="2" class="sectionTitle">再看页面现在画出了几道题</div>
+<p>DOM 是浏览器当前展示网页内容的结构。检查原页面时，<code>h2</code> 是题型，<code>h3</code> 是题号、分值和题干，第一个 <code>ul</code> 里的 <code>li</code> 是选项，第二个列表包含翻页控件。下面三行分别读取这三项。</p>
+<pre>document.querySelector('h2').innerText
+document.querySelector('h3').innerText
+[...document.querySelector('ul').children].map(li =&gt; li.innerText)</pre>
+<p>原页每次只显示一道题。我在浏览器中自动读取当前题，再操作“下一题”，对照全卷页码和组内编号。全卷第 27 题是多选第 1 题，所以用全卷页码区分记录。第 50 题读取后停止。</p></section>
+<section><div class="meta">03　离线练习 · 无需登录</div><div role="heading" aria-level="2" class="sectionTitle" style="font-size:22px" id="introTitle">亲眼看一次循环怎样收集题目</div>
+<p>点击“运行采集”，脚本会从第一题开始，依次读取下面的练习区。可以在 Network 观察整个过程，也可以直接看下方结果。练习页的数据已写在文件里。</p>
+<div class="row"><button id="run" class="primary">运行采集</button><button id="save" disabled>下载练习结果 JSON</button></div>
+<div role="status" id="status">尚未运行</div>
+<article id="demo"><h2></h2><h3></h3><ul></ul><div class="row"><button class="prev">上一题</button><output></output><button class="next">下一题</button></div></article>
+<details id="peek"><summary>查看采集结果示例</summary><pre id="result">运行后显示首题、跨题型处和末题。</pre></details>
+<details><summary>查看练习区实际运行的 JavaScript 代码</summary><p>这里的 #demo 和 .next 是本地练习区的标记。原网页的按钮通过显示文字“下一题”定位。下方代码只适用于这份离线文件。</p><pre>// 只读取练习区里当前显示的这一题
+function readOne() {
+  const box = document.querySelector(&#x27;#demo&#x27;);
+  const title = box.querySelector(&#x27;h3&#x27;).innerText;
+  const options = [...box.querySelectorAll(&#x27;ul li&#x27;)]
+    .map(li =&gt; li.innerText.trim());
+  return {
+    page: Number(box.querySelector(&#x27;output&#x27;).innerText.split(&#x27;/&#x27;)[0]),
+    type: box.querySelector(&#x27;h2&#x27;).innerText,
+    number: parseInt(title, 10),
+    points: Number(title.match(/\[(\d+)分\]/)[1]),
+    question: title.split(&#x27;分]&#x27;)[1].trim(),
+    options
+  };
+}
+
+// 本地练习页同步更新。原网页若异步更新，需要等待目标题号出现。
+function collect() {
+  show(1);
+  const rows = [];
+  for (let i = 1; i &lt;= 50; i++) {
+    const item = readOne();
+    const single = i &lt;= 26;
+    if (item.page !== i ||
+        item.number !== (single ? i : i - 26) ||
+        item.options.length !== (single ? 4 : 5) ||
+        !item.question) {
+      throw Error(&#x27;第 &#x27; + i + &#x27; 题未完整显示，已停止&#x27;);
+    }
+    rows.push(item);
+    // 只点练习区里的下一题，末题不再点击
+    if (i &lt; 50) document.querySelector(&#x27;#demo .next&#x27;).click();
+  }
+  return rows;
+}</pre></details></section><footer>原卷核对结果　·　50 个不同题干　/　224 个选项　/　无答案</footer></main>
+<script>
+const data=[{"page": 1, "type": "一、单选题", "number": 1, "points": 2, "question": "习近平总书记指出，文艺是时代前进的号角，最能代表一个时代的风貌，最能引领一个时代的（ ）。", "options": ["A.思潮", "B.风潮", "C.风气", "D.风俗"]}, {"page": 2, "type": "一、单选题", "number": 2, "points": 2, "question": "第九届鲁迅文学奖将评审视野拓展至民间原创、网络文学和一线劳动者叙事，凭借诗集《低处飞行》获奖、被称作“外卖诗人”的基层创作者是（ ）。", "options": ["A.陈慧", "B.康建庄", "C.张二棍", "D.王计兵"]}, {"page": 3, "type": "一、单选题", "number": 3, "points": 2, "question": "习近平党建思想作出“中国共产党的领导是中国特色社会主义最本质的特征”“保证党的团结和集中统一是党的生命”等一系列重大论断，其首要的重大意义在于（ ）。", "options": ["A.指明了新时代党的建设的正确政治方向", "B.标志着马克思主义建党学说发展达到新高度", "C.推动党在新时代展现新气象新作为", "D.阐明了党的建设在“四个伟大”中的决定性作用"]}, {"page": 4, "type": "一、单选题", "number": 4, "points": 2, "question": "2014年10月15日，习近平总书记在文艺工作座谈会上深刻指出，社会主义文艺，从本质上讲，就是（ ）的文艺。", "options": ["A.人民", "B.大众", "C.百姓", "D.消费者"]}, {"page": 5, "type": "一、单选题", "number": 5, "points": 2, "question": "全球治理倡议将（ ）作为全球治理的首要前提。", "options": ["A.国际法治", "B.多边主义", "C.主权平等", "D.行动导向"]}, {"page": 6, "type": "一、单选题", "number": 6, "points": 2, "question": "在生态文明建设上要坚持（ ）和有为政府相结合，着力构建生态环境治理体系。", "options": ["A.社会组织参与", "B.有效市场", "C.企业主体", "D.公众共同参与"]}, {"page": 7, "type": "一、单选题", "number": 7, "points": 2, "question": "2025年人工智能领域迎来的重要发展转变是（ ）。", "options": ["A.从规则式AI迈向深度学习AI", "B.从判别式AI迈向生成式AI", "C.从生成式AI迈向智能体AI", "D.从数字AI迈向具身智能AI"]}, {"page": 8, "type": "一、单选题", "number": 8, "points": 2, "question": "近些年来，“内卷”这个词悄然渗透大众生活。造成“内卷”式竞争的原因有很多，其中最基础性的诱因是（ ）。", "options": ["A.平台主导", "B.阶段性供需错配", "C.政府越位", "D.外部环境存在不确定性"]}, {"page": 9, "type": "一、单选题", "number": 9, "points": 2, "question": "当代全球治理体系的核心是（ ）。", "options": ["A.以联合国为核心的国际体系", "B.以二十国集团为核心的多边合作机制", "C.以世界贸易组织为核心的经济治理体系", "D.以国际货币基金组织为核心的金融治理体系"]}, {"page": 10, "type": "一、单选题", "number": 10, "points": 2, "question": "2026年是中俄战略协作伙伴关系建立（ ）周年和《中俄睦邻友好合作条约》签署（ ）周年。中俄两国签署睦邻友好合作条约，以法律形式确立了长期睦邻友好、全面战略协作的制度基础，中俄关系由此实现跨越式发展。", "options": ["A.25 25", "B.25 30", "C.30 25", "D.30 30"]}, {"page": 11, "type": "一、单选题", "number": 11, "points": 2, "question": "当地时间2026年9月12日下午，习近平主席在印度首都新德里出席金砖国家领导人第十八次会晤第一阶段会议并发表重要讲话，用3个关键词概括金砖合作20年发展历程，这些关键词分别是（ ）。", "options": ["A.自立自强、风雨同舟、成果丰硕", "B.开放包容、互利互惠、快速增长", "C.结伴结盟、联动发展、均衡普惠", "D.稳中求进、自主可控、互联互通"]}, {"page": 12, "type": "一、单选题", "number": 12, "points": 2, "question": "标志着AI实现从“计算”到“学习”的质变，走出实验室迈向现实世界关键一步的技术突破是（ ）。", "options": ["A.聊天机器人Eliza", "B.达特茅斯会议的命名", "C.简单语音识别", "D.深度学习技术的兴起"]}, {"page": 13, "type": "一、单选题", "number": 13, "points": 2, "question": "什么是立党兴党之基，也是强党强国之本。", "options": ["A.组织纪律", "B.规章制度", "C.理想信念", "D.改革创新"]}, {"page": 14, "type": "一、单选题", "number": 14, "points": 2, "question": "2025年我国服务业增加值占GDP比重升至（ ），已连续多年占据国民经济“半壁江山”。", "options": ["A.47.7%", "B.51.7%", "C.57.7%", "D.75.7%"]}, {"page": 15, "type": "一、单选题", "number": 15, "points": 2, "question": "2026年7月15日，习近平总书记在上海考察时强调，推进城市更新，要全面践行人民城市理念，坚持（ ）。 ①问需于民 ②问计于民 ③问数于民 ④问效于民", "options": ["A.①②③", "B.①③④", "C.①②④", "D.②③④"]}, {"page": 16, "type": "一、单选题", "number": 16, "points": 2, "question": "我国人工造林规模世界第一。森林既是水库、钱库、粮库，也是（ ）。", "options": ["A.能源库", "B.碳库", "C.资源库", "D.物种库"]}, {"page": 17, "type": "一、单选题", "number": 17, "points": 2, "question": "新大众文艺的兴起，重构了文艺生产的底层逻辑，推动文艺创作格局（ ）转变。", "options": ["A.从“大众共创”向“专业主导”转变", "B.从“专业主导”向“大众共创”转变", "C.从“线下传播”向“线上传播”转变", "D.从“商业创作”向“公益创作”转变"]}, {"page": 18, "type": "一、单选题", "number": 18, "points": 2, "question": "2026年4月28日，中共中央政治局召开会议，分析研究当前经济形势和经济工作。会议指出，要“以高质量发展的确定性应对各种不确定性”。下列对“确定性”的理解，最准确的是（ ）。", "options": ["A.通过扩大出口规模来对冲外部需求波动，确保经济增速不出现明显下滑", "B.坚定不移深化改革开放，推动科技自立自强、产业链自主可控，增强经济发展内生动力", "C.通过加大基础设施投资力度，以投资拉动的方式稳定短期经济增长", "D.实施紧缩性财政政策，优先防范地方政府债务风险和金融系统风险"]}, {"page": 19, "type": "一、单选题", "number": 19, "points": 2, "question": "2005年8月，时任浙江省委书记习近平在浙江安吉余村考察时首次提出（ ），安吉在这一理念指导下走出了一条生态富民的绿色之路。", "options": ["A.绿水青山就是金山银山", "B.坚持共谋全球生态文明建设之路", "C.用最严格的制度保护生态环境", "D.山水林田湖草沙是生命共同体"]}, {"page": 20, "type": "一、单选题", "number": 20, "points": 2, "question": "什么是马克思主义政党的政治本色，也是共产党人崇高的精神境界。", "options": ["A.历史主动", "B.问题导向", "C.理想信念", "D.使命担当"]}, {"page": 21, "type": "一、单选题", "number": 21, "points": 2, "question": "在强国建设、民族复兴的现代化征程上，培育壮大新动能的定位是（ ）。", "options": ["A.可做可不做的“附加题”", "B.视发展而做的“选择题”", "C.必须完成的“必答题”", "D.不可预见的“风险题”"]}, {"page": 22, "type": "一、单选题", "number": 22, "points": 2, "question": "新时代的伟大实践证明，（ ）是生态环境保护事业不断取得成功的根本保障，也是应对一切风险的根本所在。", "options": ["A.党的领导", "B.制度建设", "C.严格的法规", "D.人民的支持"]}, {"page": 23, "type": "一、单选题", "number": 23, "points": 2, "question": "当前党中央和国务院将整治“内卷式”竞争作为一项重要任务，主要措施包括强化监管执法、完善长效治理机制、（ ）等。", "options": ["A.加强道德建设", "B.加强法治建设", "C.加强产业生态建设", "D.加强创新投入"]}, {"page": 24, "type": "一、单选题", "number": 24, "points": 2, "question": "什么是国家关系行稳致远的基础，是促进世界和平发展的不竭动力。", "options": ["A.制度机制", "B.先进理念", "C.人民友好", "D.原则体系"]}, {"page": 25, "type": "一、单选题", "number": 25, "points": 2, "question": "新大众文艺坚持正确方向、坚守主流价值、实现健康繁荣发展的根本保证是（ ）。", "options": ["A.市场自发调节", "B.流量的自然驱动", "C.国际经验移植", "D.党的文艺理论和文艺政策的科学指引"]}, {"page": 26, "type": "一、单选题", "number": 26, "points": 2, "question": "下列选项中，属于生产性服务业的是（ ）。", "options": ["A.餐饮零售", "B.家政物业", "C.研发设计", "D.文旅健康"]}, {"page": 27, "type": "二、多选题", "number": 1, "points": 2, "question": "全面推进美丽中国建设，需要准确把握的五对重大关系包括（ ）。", "options": ["A.高质量发展和高水平保护的关系", "B.重点攻坚和协同治理的关系", "C.自然恢复和人工修复的关系", "D.外部约束和内生动力的关系", "E.“双碳”承诺和被动行动的关系"]}, {"page": 28, "type": "二、多选题", "number": 2, "points": 2, "question": "生态环境法典的重要制度创新体现为（ ）。", "options": ["A.固化改革成果", "B.强化系统观念", "C.突出精准科学", "D.健全市场机制", "E.取消排污许可监管"]}, {"page": 29, "type": "二、多选题", "number": 3, "points": 2, "question": "下列关于反腐败斗争和制度治党的表述，正确的有（ ）。", "options": ["A.腐败是党面临的最大风险、最大威胁、最大挑战", "B.坚持一体推进不敢腐、不能腐、不想腐", "C.坚持制度治党、依规治党", "D.反腐败斗争可以松口气、歇歇脚", "E.制度建设带有根本性、全局性、稳定性、长期性"]}, {"page": 30, "type": "二、多选题", "number": 4, "points": 2, "question": "新时代我国生态文明建设实现的“四个重大转变”包括（ ）。", "options": ["A.由重点整治到系统治理", "B.由被动应对到主动作为", "C.由全球环境治理参与者到引领者", "D.由实践探索到科学理论指导", "E.由行政管控到市场主导"]}, {"page": 31, "type": "二、多选题", "number": 5, "points": 2, "question": "2026年5月20日，习近平主席在北京人民大会堂同俄罗斯总统普京会谈后共同会见记者。习近平指出，双方要顺应（ ）的时代潮流，推动中俄关系实现更高质量发展。", "options": ["A.和平", "B.发展", "C.互助", "D.合作", "E.共赢"]}, {"page": 32, "type": "二、多选题", "number": 6, "points": 2, "question": "下列关于全球治理体系演进历程的说法中，正确的有（ ）。", "options": ["A.1815年拿破仑战争后形成的维也纳体系，首次尝试通过大国协调机制维护欧洲和平", "B.1920年成立的国际联盟是历史上第一个全球性政府间国际组织", "C.世界贸易组织的成立标志着全球治理进入制度化、体系化发展的新阶段", "D.冷战结束后，全球治理的参与主体、覆盖领域和治理平台都得到了进一步拓展", "E.当前全球治理体系仅包含联合国框架下的各类官方治理机制，非政府组织无法参与全球治理"]}, {"page": 33, "type": "二、多选题", "number": 7, "points": 2, "question": "新大众文艺的蓬勃发展，有着深刻复杂的原因。下列属于推动新大众文艺兴起的因素是（ ）。", "options": ["A.信息技术革命与数智媒介的普及", "B.全民文化素养的普遍跃升", "C.人民对更高质量精神文化生活的向往", "D.中国社会快速发展与党的文艺政策科学指引", "E.文艺创作专业门槛的持续提高"]}, {"page": 34, "type": "二、多选题", "number": 8, "points": 2, "question": "人工智能在民生领域的应用能够有效增进人民福祉，具体体现在（ ）。", "options": ["A.医疗领域辅助医生精准诊断，提供定制化健康管理方案", "B.教育领域通过自适应学习平台推送定制化学习路径，实现因材施教", "C.交通领域通过智能交通系统优化流量，缓解拥堵提升出行效率", "D.养老领域通过护理机器人等智能设备为老年人提供暖心服务", "E.招聘领域由算法完全独立决定人员录用，无须任何人工复核"]}, {"page": 35, "type": "二、多选题", "number": 9, "points": 2, "question": "2026年第9期《求是》杂志发表习近平总书记的重要文章《在省部级主要领导干部学习贯彻党的二十届四中全会精神专题研讨班上的讲话》。文章强调，制定和实施五年规划，有利于（ ）。", "options": ["A.实现党的领导", "B.集中力量办大事", "C.前瞻性把握战略问题", "D.保持事业连续性", "E.维持全国一盘棋"]}, {"page": 36, "type": "二、多选题", "number": 10, "points": 2, "question": "2026年9月17日至21日，第23届中国—东盟博览会在广西南宁举办，下列表述符合东博会定位与意义的有（ ）。", "options": ["A.东博会是中国与东盟经贸合作、人文交流的重要平台", "B.助力共建中国—东盟命运共同体，深化区域产业链供应链合作", "C.持续推进RCEP规则落地，释放区域一体化发展红利", "D.旨在构建封闭排他的区域贸易集团，排斥域外经济体参与", "E.促进双方在经贸、投资、数字经济、绿色发展等多领域务实合作"]}, {"page": 37, "type": "二、多选题", "number": 11, "points": 2, "question": "2026年7月7日，国务院印发《国民健康“十五五”规划》，提出了（ ）等重大工程和项目，以及“十五五”时期医疗卫生资源配置指导原则。", "options": ["A.高品质健康服务", "B.高水平卫生健康安全", "C.卫生健康服务体系现代化建设", "D.面向人民生命健康的重大创新", "E.公立医院改革与高质量发展"]}, {"page": 38, "type": "二、多选题", "number": 12, "points": 2, "question": "聚焦2035年建成文化强国战略目标，我们党将“繁荣互联网条件下新大众文艺”写入“十五五”规划，新大众文艺内涵之“新”主要包括（ ）。", "options": ["A.丰富人民精神文化生活的新途径", "B.展现新时代精神气象的新载体", "C.激发文艺创新创造活力的新动能", "D.突出赋能社会持续发展的新力量", "E.彰显服务人民美好生活的新使命"]}, {"page": 39, "type": "二、多选题", "number": 13, "points": 2, "question": "下列关于习近平党建思想重大意义的表述，正确的有（ ）。", "options": ["A.指明了新时代党的建设的正确政治方向", "B.标志着马克思主义建党学说发展达到新高度", "C.推动党在新时代展现新气象新作为", "D.深刻阐明了党的建设新的伟大工程在“四个伟大”中的决定性作用", "E.从根本上消除了党面临的“四大考验”“四种危险”"]}, {"page": 40, "type": "二、多选题", "number": 14, "points": 2, "question": "人工智能技术快速发展过程中，面临的现实治理挑战包括（ ）。", "options": ["A.AI生成以假乱真的图像和视频带来的真实性辨别难题", "B.算法决策在贷款审批、简历筛选等场景中可能存在的公平性问题", "C.大模型代写作业、论文带来的工具使用边界模糊问题", "D.技术发展速度快于规则构建速度带来的监管滞后问题", "E.人工智能发展已经完全失控，对人类生存造成根本性威胁"]}, {"page": 41, "type": "二、多选题", "number": 15, "points": 2, "question": "2026年3月，十四届全国人大四次会议批准了“十五五”规划纲要。纲要提出“全社会研发经费投入年均增长7%以上”“数字经济核心产业增加值占国内生产总值比重达到12.5%”等目标。下列选项对上述指标的理解，正确的有（ ）。", "options": ["A.研发经费投入的持续增长体现了创新驱动发展战略的深入实施", "B.数字经济核心产业增加值占比目标反映了经济数字化转型的加速推进", "C.这些指标属于预期性指标，主要依靠市场主体的自主行为来实现，政府不作任何引导", "D.设定这些目标意味着“十五五”时期将完全依靠数字经济和研发投入来拉动增长", "E.研发投入和数字经济指标的设定，体现了高质量发展对创新能力和产业结构升级的内在要求"]}, {"page": 42, "type": "二、多选题", "number": 16, "points": 2, "question": "中国作为负责任大国，始终不渝做（ ），积极推动构建更加公正合理的全球治理体系。", "options": ["A.世界和平的建设者", "B.全球发展的贡献者", "C.国际秩序的维护者", "D.国际公共产品的提供者", "E.社会发展的促进者"]}, {"page": 43, "type": "二、多选题", "number": 17, "points": 2, "question": "下列关于编纂生态环境法典深远意义的表述，正确的有（ ）。", "options": ["A.是贯彻习近平生态文明思想的生动实践", "B.是生态环境法治建设的重大成果", "C.是共建清洁美丽世界的中国智慧、中国方案", "D.只是对原有法律法规的简单机械汇总", "E.可以取代全部环境保护日常管理"]}, {"page": 44, "type": "二、多选题", "number": 18, "points": 2, "question": "2026年是全球发展倡议提出5周年。关于全球发展倡议，下列表述正确的有（ ）。", "options": ["A.聚焦减贫、粮食安全、抗疫和疫苗、发展筹资等重点领域", "B.核心目标是加快落实联合国2030年可持续发展议程", "C.坚持发展优先，推动全球发展迈向平衡协调包容新阶段", "D.旨在打造封闭排他的区域经贸集团", "E.推动各国加强发展合作，破解全球发展难题"]}, {"page": 45, "type": "二、多选题", "number": 19, "points": 2, "question": "面向“十五五”，美丽中国建设的目标是（ ）。", "options": ["A.绿色生产生活方式基本形成", "B.重点领域绿色转型提速", "C.绿色低碳生活成为公众自觉选择", "D.碳达峰目标如期实现", "E.生态系统多样性、稳定性、持续性进一步巩固"]}, {"page": 46, "type": "二、多选题", "number": 20, "points": 2, "question": "理论品格，体现的是一种思想体系作为科学理论的内在特质。习近平党建思想的理论品格包括坚定的理想信念、（ ）。", "options": ["A.高度的历史主动", "B.鲜明的问题导向", "C.强烈的使命担当", "D.深厚的为民情怀", "E.科学的思想方法"]}, {"page": 47, "type": "二、多选题", "number": 21, "points": 2, "question": "发展智能经济新形态，培育壮大智能经济核心产业，要以人工智能驱动（ ）深度融合，推动人工智能与实体经济融合。", "options": ["A.科技创新", "B.产业创新", "C.服务业创新", "D.传统行业创新", "E.银行业创新"]}, {"page": 48, "type": "二、多选题", "number": 22, "points": 2, "question": "2026年4月28日，习近平总书记在二十届中央政治局第二十五次集体学习时指出，防灾减灾救灾事关人民生命财产安全，事关社会和谐稳定，是（ ）的一个重要方面。", "options": ["A.衡量执政党领导力", "B.检验政府执行力", "C.反映科技支撑力", "D.评判国家动员力", "E.体现民族凝聚力"]}, {"page": 49, "type": "二、多选题", "number": 23, "points": 2, "question": "2022年以来，人工智能技术不断迭代升级，当前的重要演进方向包括（ ）。", "options": ["A.预训练大模型支持复杂逻辑推理、多模态内容生成", "B.智能体AI可自主感知环境、规划任务、调用工具完成交付", "C.具身智能推动AI走出数字世界，在物理世界实现知行合一", "D.AI实现从工具到伙伴、从辅助到自主的深刻变革", "E.AI实现不受约束的自主进化"]}, {"page": 50, "type": "二、多选题", "number": 24, "points": 2, "question": "2026年7月1日，在庆祝中国共产党成立105周年大会上，习近平总书记发表重要讲话强调，105年不懈奋斗，（ ）。", "options": ["A.从根本上改变了中国人民的前途命运", "B.开辟了实现中华民族伟大复兴的正确道路", "C.展示了马克思主义的强大生命力", "D.深刻影响了世界历史进程", "E.锻造了强大的中国共产党"]}];
+const find=s=>document.querySelector(s);
+let current=1, rows=[];
+function show(n){
+ const q=data[n-1]; if(!q)return;
+ current=n;
+ find('#demo h2').textContent=q.type;
+ find('#demo h3').textContent=q.number+'、['+q.points+'分] '+q.question;
+ find('#demo ul').replaceChildren(...q.options.map(v=>{const li=document.createElement('li');li.textContent=v;return li}));
+ find('#demo output').textContent=n+' / 50';
+ find('.prev').disabled=n===1;
+ find('.next').disabled=n===50;
+}
+find('.prev').onclick=()=>show(current-1);
+find('.next').onclick=()=>show(current+1);
+show(1);
+// 只读取练习区里当前显示的这一题
+function readOne() {
+  const box = document.querySelector('#demo');
+  const title = box.querySelector('h3').innerText;
+  const options = [...box.querySelectorAll('ul li')]
+    .map(li => li.innerText.trim());
+  return {
+    page: Number(box.querySelector('output').innerText.split('/')[0]),
+    type: box.querySelector('h2').innerText,
+    number: parseInt(title, 10),
+    points: Number(title.match(/\[(\d+)分\]/)[1]),
+    question: title.split('分]')[1].trim(),
+    options
+  };
+}
+
+// 本地练习页同步更新。原网页若异步更新，需要等待目标题号出现。
+function collect() {
+  show(1);
+  const rows = [];
+  for (let i = 1; i <= 50; i++) {
+    const item = readOne();
+    const single = i <= 26;
+    if (item.page !== i ||
+        item.number !== (single ? i : i - 26) ||
+        item.options.length !== (single ? 4 : 5) ||
+        !item.question) {
+      throw Error('第 ' + i + ' 题未完整显示，已停止');
+    }
+    rows.push(item);
+    // 只点练习区里的下一题，末题不再点击
+    if (i < 50) document.querySelector('#demo .next').click();
+  }
+  return rows;
+}
+find('#run').onclick=()=>{
+ try{
+   rows=collect();
+   if(JSON.stringify(rows)!==JSON.stringify(data))throw Error('读取内容和本地副本不一致');
+   find('#status').textContent='已核对 '+rows.length+' 题，'+rows.reduce((s,q)=>s+q.options.length,0)+' 个选项。所有字段与本地副本一致。';
+   find('#result').textContent=JSON.stringify([rows[0],rows[25],rows[26],rows[49]],null,2);
+   find('#peek').open=true;
+   find('#save').disabled=false;
+ }catch(e){find('#status').textContent=e.message;find('#save').disabled=true}
+};
+find('#save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
+ a.download='练习结果.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></body></html>
