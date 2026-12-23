@@ -1,4 +1,4 @@
-MerryChristmas 1.2　｜　Chrome 桌面版
+MerryChristmas 2.1.0　｜　Chrome 桌面版
 
 如果已安装旧版，请先在扩展程序页面停用旧版，避免两个版本同时运行。
 

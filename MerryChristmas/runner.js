@@ -35,20 +35,20 @@
     widget.style.cssText = 'all:initial;position:fixed;right:12px;bottom:16%;width:min(290px,88vw);z-index:2147483647';
     const root = widget.attachShadow({mode:'closed'});
     const box = document.createElement('div');
-    box.style.cssText = 'display:flex;gap:10px;align-items:center;padding:12px 14px;background:#114737;color:#fffcf5;border-radius:11px;box-shadow:0 4px 16px #102d2926;font:13px/1.55 system-ui';
+    box.style.cssText = 'display:flex;gap:10px;align-items:center;padding:11px 14px;background:#040406;color:#f2efe7;border:1px solid rgba(230,195,110,0.40);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.48);font:13px/1.55 system-ui,"PingFang SC",sans-serif';
     info = document.createElement('span');
-    info.style.cssText = 'flex:1;overflow-wrap:anywhere;white-space:pre-wrap';
+    info.style.cssText = 'flex:1;overflow-wrap:anywhere;white-space:pre-wrap;color:#e8e2d5';
     info.setAttribute('role','status');
     stopButton = document.createElement('button');
     stopButton.type = 'button';
-    stopButton.style.cssText = 'border:0;padding:6px 11px;border-radius:8px;background:#fffcf5;color:#a61e35;font:600 13px system-ui;cursor:pointer';
+    stopButton.style.cssText = 'border:1px solid rgba(230,195,110,0.45);padding:5px 12px;border-radius:8px;background:#111217;color:#e6c36e;font:600 12.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap';
     stopButton.onclick = () => active() ? stop() : widget.remove();
     for (const name of ['pointerdown','pointerup','click','keydown','keyup'])
       root.addEventListener(name, e => e.stopPropagation());
     const star = document.createElement('span');
-    star.textContent = '★';
+    star.textContent = '✦';
     star.setAttribute('aria-hidden','true');
-    star.style.cssText = 'color:#f4ca7c;font:17px/1 system-ui';
+    star.style.cssText = 'color:#e6c36e;font:15px/1 system-ui';
     box.append(star,info,stopButton);
     root.append(box);
     document.body.append(widget);

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MerryChristmas",
-  "version": "1.2.0",
+  "version": "2.1.0",
   "description": "内置 209 道自测题。按题干和完整选项匹配、选择并核对，完成后停止，不交卷。",
   "permissions": ["activeTab", "scripting"],
   "action": {

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MerryChristmas 插件弹窗 · 多状态实时预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 56px;
+      background: #14151a;
+      color: #f2efe7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    }
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 28px;
+      text-align: center;
+      font-size: 13px;
+      color: #9b958a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+      max-width: 820px;
+      margin: 0 auto 32px;
+      justify-items: center;
+    }
+    .slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .slot-title {
+      font-size: 12.5px;
+      color: #e6c36e;
+      letter-spacing: 0.4px;
+    }
+    iframe {
+      width: 356px;
+      border: 1px solid rgba(230, 195, 110, 0.22);
+      border-radius: 14px;
+      background: #040406;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+    .extra {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+    .card {
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: #0d0e13;
+      border: 1px solid rgba(230, 195, 110, 0.16);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #e6c36e;
+      font-weight: 600;
+    }
+    .widget-mock {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      max-width: 320px;
+      padding: 11px 14px;
+      background: #040406;
+      color: #f2efe7;
+      border: 1px solid rgba(230, 195, 110, 0.40);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+      font: 13px/1.55 system-ui, "PingFang SC", sans-serif;
+    }
+    .widget-mock .star {
+      color: #e6c36e;
+      font-size: 15px;
+    }
+    .widget-mock .msg {
+      flex: 1;
+      color: #e8e2d5;
+    }
+    .widget-mock .btn {
+      border: 1px solid rgba(230, 195, 110, 0.45);
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: #111217;
+      color: #e6c36e;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .bar.light {
+      background: #f1f3f4;
+      color: #5f6368;
+    }
+    .bar.dark {
+      background: #202124;
+      color: #9aa0a6;
+      border: 1px solid #3c4043;
+    }
+    .bar-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bar-icons img {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>MerryChristmas 插件新版 UI · 多状态实时预览</h1>
+  <p class="sub">直接加载真实的 ../MerryChristmas/popup.css 与动态 ../MerryChristmas/fir.svg（未改动任何插件业务逻辑）</p>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="extra">
+    <div class="card">
+      <h2>页面内悬浮控制条（runner.js showWidget 实色预览）</h2>
+      <div class="widget-mock">
+        <span class="star" aria-hidden="true">✦</span>
+        <span class="msg">第 24 / 50 题 · 单选　C</span>
+        <span class="btn">停止</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>圣诞帽浏览器右上角图标（浅 / 深 Chrome 工具栏实感）</h2>
+      <div class="bars">
+        <div class="bar light">
+          <span>Chrome 浅色工具栏（#f1f3f4）</span>
+          <span class="bar-icons">
+            <img src="../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
+            <img src="../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
+            <img src="../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
+          </span>
+        </div>
+        <div class="bar dark">
+          <span>Chrome 深色工具栏（#202124）</span>
+          <span class="bar-icons">
+            <img src="../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
+            <img src="../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
+            <img src="../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const states = [
+      {
+        title: '① 已就绪（ready）',
+        mode: 'ready',
+        tag: '已就绪',
+        done: 0,
+        current: '当前第 1 题',
+        status: '已识别自测页。将从第 1 题开始选择并核对。',
+        btn: '启动自测',
+        disabled: false,
+        height: 416
+      },
+      {
+        title: '② 进行中（running · 24/50）',
+        mode: 'running',
+        tag: '进行中',
+        done: 24,
+        current: '当前第 24 题',
+        status: '第 24 / 50 题 · 单选　C',
+        btn: '立即停止',
+        disabled: false,
+        height: 416
+      },
+      {
+        title: '③ 未识别页面（outside）',
+        mode: 'outside',
+        tag: '未识别',
+        done: 0,
+        current: '',
+        status: '请打开优课自测答题页，等题目显示后再点击插件图标。',
+        btn: '等待打开自测页',
+        disabled: true,
+        height: 416
+      },
+      {
+        title: '④ 已完成（done · 50/50）',
+        mode: 'done',
+        tag: '已完成',
+        done: 50,
+        current: '当前第 50 题',
+        status: '已核对 50 题的页面选择，未交卷。请自行复核。',
+        btn: '已完成核对',
+        disabled: true,
+        height: 364
+      }
+    ];
+
+    const cssBase = new URL('../MerryChristmas/popup.css', location.href).href;
+    const firBase = new URL('../MerryChristmas/fir.svg', location.href).href;
+    const grid = document.getElementById('grid');
+
+    for (const s of states) {
+      const slot = document.createElement('div');
+      slot.className = 'slot';
+      const label = document.createElement('div');
+      label.className = 'slot-title';
+      label.textContent = s.title;
+
+      const iframe = document.createElement('iframe');
+      iframe.style.height = s.height + 'px';
+      iframe.srcdoc = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="${cssBase}">
+</head>
+<body data-mode="${s.mode}">
+<header>
+  <h1><span>Merry</span>Christmas</h1>
+  <span id="tag">${s.tag}</span>
+</header>
+<main>
+  <section aria-label="核对进度">
+    <div class="summary">
+      <div class="label">已核对题目</div>
+      <div class="amount"><strong id="done">${s.done}</strong><span class="slash">/</span>50</div>
+      <span id="current">${s.current}</span>
+      <img class="tree" src="${firBase}" width="126" height="142" alt="">
+    </div>
+    <progress max="50" value="${s.done}" aria-label="已核对题目"></progress>
+    <p id="status" role="status">${s.status}</p>
+  </section>
+  <div class="data"><span>题库 <b>209</b> 题</span><span>单选 107</span><span>多选 102</span></div>
+  <button id="go" ${s.disabled ? 'disabled' : ''}>${s.btn}</button>
+  <p class="note">启动后会替换已有选择，网站可能自动保存。<br>助手不会点击交卷。</p>
+</main>
+</body>
+</html>`;
+      slot.append(label, iframe);
+      grid.append(slot);
+    }
+  </script>
+</body>
+</html>

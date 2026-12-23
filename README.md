@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SongYunq/MerryChristmas/releases/download/v1.2.0/MerryChristmas-v1.2.0.zip"><img src="./sketch-tree/dist/badge-download.svg" height="40" alt="下载 MerryChristmas v1.2.0 (ZIP)"></a>
+  <a href="https://github.com/SongYunq/MerryChristmas/releases/download/v2.1.0/MerryChristmas-v2.1.0.zip"><img src="./sketch-tree/dist/badge-download.svg" height="40" alt="下载 MerryChristmas v2.1.0 (ZIP)"></a>
   &nbsp;&nbsp;
   <a href="https://github.com/SongYunq/MerryChristmas/releases/latest"><img src="./sketch-tree/dist/badge-releases.svg" height="40" alt="查看最新版"></a>
 </p>
