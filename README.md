@@ -1,10 +1,4 @@
-<h1 align="center">
-  <img src="./christmas-tree.webp" width="180" alt="">
-  <br>
-  <img src="./docs/greeting.svg" width="720" alt="MerryChristmas，你的形策还没有写吧">
-</h1>
-
-## 安装教程
+# 安装教程
 
 **[下载 MerryChristmas v1.2.0（ZIP）](https://github.com/SongYunq/MerryChristmas/releases/download/v1.2.0/MerryChristmas-v1.2.0.zip)**　·　[查看最新版](https://github.com/SongYunq/MerryChristmas/releases/latest)
 
@@ -15,4 +9,6 @@
 3. **加载插件。** 点击「加载已解压的扩展程序」，选中 `MerryChristmas` 文件夹。打开这个文件夹就能看到 `manifest.json`。
 4. **固定到工具栏。** 点击 Chrome 工具栏上的拼图图标，再点击 MerryChristmas 旁的图钉。
 
-看到工具栏上出现圣诞树图标，就安装好了。
+看到工具栏上出现 MerryChristmas 图标，就安装好了。
+
+**使用方法**　在允许自动操作的自测页面上，等题目加载完成后，点击工具栏中的 MerryChristmas 图标，选择「启动自测」即可。
