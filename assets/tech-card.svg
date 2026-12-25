@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 846" width="1800" height="846" role="img" aria-label="技术实现、制作过程与特别鸣谢">
+  <title>技术实现、制作过程与特别鸣谢</title>
+  <defs>
+    <linearGradient id="techGoldRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.54"/>
+      <stop offset="38%" stop-color="#e6c36e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="techSubRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1800" height="846" rx="26" fill="#040406"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif">
+    <!-- Section 1: 技术实现 -->
+    <path d="M147.6,82.8L137.8,84.0L134.9,97.6L134.0,83.8L124.4,81.2L134.2,80.0L137.1,66.4L138.0,80.2Z" fill="#e6c36e" opacity="0.92"/>
+    <text x="168" y="96" font-size="41" font-weight="600" fill="#f2efe7" letter-spacing="1.4">技术实现</text>
+    <line x1="120" y1="134" x2="1680" y2="134" stroke="url(#techGoldRule)" stroke-width="1.4"/>
+
+    <g font-size="25">
+      <text x="120" y="194" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">01</text>
+      <text x="188" y="194" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">纯前端 MV3 离线运行。</tspan><tspan dx="6">基于 Chrome Manifest V3（仅</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="23">activeTab</tspan><tspan dx="8">与</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="23">scripting</tspan><tspan dx="8">权限），不联网、不抓包、不改接口；</tspan></text>
+      <text x="188" y="232" fill="#b7b0a4"><tspan>点击图标后注入隔离环境脚本</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="23">runner.js</tspan><tspan dx="8">，直接读取内置本地题库</tspan><tspan dx="8" fill="#f0d284" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="23">bank.json</tspan><tspan dx="8">（209 题：单选 107 / 多选 102）。</tspan></text>
+
+      <text x="120" y="294" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">02</text>
+      <text x="188" y="294" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">纯 DOM 精准匹配与稳定采样。</tspan><tspan dx="6">直接读取页面题型、题干、选项与页码，不靠页码盲选、不做近似猜测；</tspan></text>
+      <text x="188" y="332" fill="#b7b0a4">仅在题干与全部选项文字一一对应时点选，并连续两次采样 DOM 选中态确认生效后再翻页。</text>
+
+      <text x="120" y="394" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">03</text>
+      <text x="188" y="394" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">多重安全保护。</tspan><tspan dx="6">检测到切卷、切后台、弹窗或安全验证自动停止，Shadow DOM 悬浮条可随时中止，绝不点击交卷。</tspan></text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="120" y1="438" x2="1680" y2="438" stroke="url(#techSubRule)" stroke-width="1.2"/>
+
+    <!-- Section 2: 制作过程与交流 -->
+    <path d="M140.2,483.6L133.4,484.6L131.2,494.1L130.4,484.4L123.8,482.4L130.6,481.4L132.8,471.9L133.6,481.6Z" fill="#e6c36e" opacity="0.90"/>
+    <text x="156" y="492" font-size="29" font-weight="600" fill="#e6c36e" letter-spacing="0.8">制作过程与交流</text>
+    <text x="120" y="544" font-size="24" fill="#d9d3c8">最初先手写了「导出题目」和「导入 TXT 自动填选」两个浏览器控制台脚本。由于部分题目给的答案比较特殊，</text>
+    <text x="120" y="584" font-size="24" fill="#d9d3c8"><tspan>连 AI 也难以完全做对，便借这两个脚本实打实跑了</tspan><tspan dx="8" fill="#f0d284" font-weight="600">18</tspan><tspan dx="8">轮自测，反复比对统计才整理出标准题库并封装成插件。</tspan></text>
+    <text x="120" y="636" font-size="24" fill="#ebe5da">本项目纯属个人从零独立制作，未参考其他同类项目；如果你有更好的技术实现思路，非常欢迎一起交流探讨。</text>
+
+    <!-- Section 3: 特别鸣谢 -->
+    <rect x="120" y="678" width="1560" height="76" rx="12" fill="#0d0e13"/>
+    <rect x="120" y="678" width="4.5" height="76" rx="2.25" fill="#e6c36e" opacity="0.92"/>
+    <text x="156" y="725" font-size="25" fill="#ebe5da"><tspan fill="#e6c36e" font-weight="600" letter-spacing="0.8">特别鸣谢</tspan><tspan dx="30">感谢原教评助手制作人公开的题库。</tspan></text>
+
+    <!-- Pointer to badges below -->
+    <path d="M133.8,795.4L129.0,796.1L127.4,802.9L126.9,796.0L122.2,794.6L127.0,793.9L128.6,787.1L129.1,794.0Z" fill="#d8b768" opacity="0.72"/>
+    <text x="144" y="802" font-size="20" fill="#8e887d" letter-spacing="0.3">总题库原文、18 轮自测与答案记录、早期导出 / 填选脚本及交流入口见下方按钮。</text>
+  </g>
+</svg>

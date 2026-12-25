@@ -17,9 +17,9 @@ const sharpMod = await import(pathToFileURL(requireFromCodex.resolve('sharp')).h
 const sharp = sharpMod.default ?? sharpMod;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(__dirname, '../..');
 const extDir = path.join(repoRoot, 'MerryChristmas');
-const distDir = path.join(__dirname, 'dist');
+const distDir = path.join(__dirname, 'masters');
 const previewDir = path.join(__dirname, 'previews');
 
 async function renderIconPng(svgBuf, size, outPath) {

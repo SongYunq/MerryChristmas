@@ -2698,10 +2698,10 @@ def write_gold_banner_svg(
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_dark_gold_badges(out_dir: Path) -> tuple[Path, Path]:
-    """Write two local #0d1117 + champagne-gold pill SVG badges (no external shields.io)."""
+def write_dark_gold_badges(out_dir: Path) -> list[Path]:
+    """Write local obsidian-black (#040406) + champagne-gold pill SVG badges (no external shields.io)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    font_stack = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
+    font_stack = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
 
     download_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 40" width="326" height="40" role="img" aria-label="下载 MerryChristmas v2.1.0 (ZIP)">
   <title>下载 MerryChristmas v2.1.0 (ZIP)</title>
@@ -2728,7 +2728,60 @@ def write_dark_gold_badges(out_dir: Path) -> tuple[Path, Path]:
 """
     rel_path = out_dir / "badge-releases.svg"
     rel_path.write_text(releases_svg, encoding="utf-8")
-    return dl_path, rel_path
+
+    # Resource & discussion jump badges (height 38, fits cleanly on one row in 916px README column)
+    bank_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 38" width="198" height="38" role="img" aria-label="总题库 · 209 题">
+  <title>总题库 · 209 题</title>
+  <rect x="0.75" y="0.75" width="196.5" height="36.5" rx="18.25" fill="{CARD_BG_HEX}" stroke="#e6c36e" stroke-opacity="0.44" stroke-width="1.2"/>
+  <g transform="translate(24, 11)" fill="none" stroke="#e6c36e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2.5C2 1.7 2.7 1 3.5 1H13v14H3.5C2.7 15 2 14.3 2 13.5V2.5Z"/>
+    <path d="M5.2 5.2h4.6M5.2 8.4h4.6M5.2 11.4h3"/>
+  </g>
+  <text x="112" y="24" text-anchor="middle" font-family="{font_stack}" font-size="13.5" font-weight="500" fill="#f2efe7" letter-spacing="0.3">总题库 · <tspan fill="#e6c36e">209</tspan> 题</text>
+</svg>
+"""
+    bank_path = out_dir / "badge-bank.svg"
+    bank_path.write_text(bank_svg, encoding="utf-8")
+
+    tests_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 38" width="210" height="38" role="img" aria-label="18 轮自测与答案">
+  <title>18 轮自测与答案</title>
+  <rect x="0.75" y="0.75" width="208.5" height="36.5" rx="18.25" fill="{CARD_BG_HEX}" stroke="#e6c36e" stroke-opacity="0.36" stroke-width="1.2"/>
+  <g transform="translate(24, 11)" fill="none" stroke="#e6c36e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.5 8l3.2 3.2L12.5 3.4"/>
+    <path d="M1.5 13.5h12" opacity="0.45"/>
+  </g>
+  <text x="117" y="24" text-anchor="middle" font-family="{font_stack}" font-size="13.5" font-weight="500" fill="#e8e2d5" letter-spacing="0.3"><tspan fill="#e6c36e">18</tspan> 轮自测与答案</text>
+</svg>
+"""
+    tests_path = out_dir / "badge-tests.svg"
+    tests_path.write_text(tests_svg, encoding="utf-8")
+
+    scripts_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 38" width="206" height="38" role="img" aria-label="导出 / 填选脚本">
+  <title>导出 / 填选脚本</title>
+  <rect x="0.75" y="0.75" width="204.5" height="36.5" rx="18.25" fill="{CARD_BG_HEX}" stroke="#e6c36e" stroke-opacity="0.36" stroke-width="1.2"/>
+  <g transform="translate(24, 11)" fill="none" stroke="#e6c36e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 3.5L1.5 8 5 12.5"/>
+    <path d="M10.5 3.5L14 8l-3.5 4.5"/>
+  </g>
+  <text x="116" y="24" text-anchor="middle" font-family="{font_stack}" font-size="13.5" font-weight="500" fill="#e8e2d5" letter-spacing="0.3">导出 / 填选脚本</text>
+</svg>
+"""
+    scripts_path = out_dir / "badge-scripts.svg"
+    scripts_path.write_text(scripts_svg, encoding="utf-8")
+
+    chat_sp = _sparkle_polygon(30.0, 19.0, 6.8, math.radians(4.0), pinch=0.22)
+    chat_sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in chat_sp) + "Z"
+    discuss_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 38" width="206" height="38" role="img" aria-label="欢迎交流 · Issues">
+  <title>欢迎交流 · Issues</title>
+  <rect x="0.75" y="0.75" width="204.5" height="36.5" rx="18.25" fill="{CARD_BG_HEX}" stroke="#e6c36e" stroke-opacity="0.32" stroke-width="1.2"/>
+  <path d="{chat_sp_d}" fill="#e6c36e" opacity="0.90"/>
+  <text x="115" y="24" text-anchor="middle" font-family="{font_stack}" font-size="13.5" font-weight="500" fill="#e8e2d5" letter-spacing="0.3">欢迎交流 · Issues</text>
+</svg>
+"""
+    discuss_path = out_dir / "badge-discuss.svg"
+    discuss_path.write_text(discuss_svg, encoding="utf-8")
+
+    return [dl_path, rel_path, bank_path, tests_path, scripts_path, discuss_path]
 
 
 def write_tutorial_card_svg(out_dir: Path) -> Path:
@@ -2802,18 +2855,100 @@ def write_tutorial_card_svg(out_dir: Path) -> Path:
     return tut_path
 
 
+def write_tech_card_svg(out_dir: Path) -> Path:
+    """Write obsidian-black (#040406) SVG card for technical architecture, story, and credits."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    w, h, rx = 1800, 846, 26
+    font_stack = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
+    mono_stack = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+
+    sp_poly = _sparkle_polygon(136.0, 82.0, 13.5, math.radians(4.0), pinch=0.20)
+    sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in sp_poly) + "Z"
+
+    sub_sp_poly = _sparkle_polygon(132.0, 483.0, 9.6, math.radians(4.0), pinch=0.22)
+    sub_sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in sub_sp_poly) + "Z"
+
+    foot_sp_poly = _sparkle_polygon(128.0, 795.0, 6.8, math.radians(4.0), pinch=0.22)
+    foot_sp_d = "M" + "L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in foot_sp_poly) + "Z"
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="技术实现、制作过程与特别鸣谢">
+  <title>技术实现、制作过程与特别鸣谢</title>
+  <defs>
+    <linearGradient id="techGoldRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.54"/>
+      <stop offset="38%" stop-color="#e6c36e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="techSubRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c36e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e6c36e" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="{w}" height="{h}" rx="{rx}" fill="{CARD_BG_HEX}"/>
+  <g font-family="{font_stack}">
+    <!-- Section 1: 技术实现 -->
+    <path d="{sp_d}" fill="#e6c36e" opacity="0.92"/>
+    <text x="168" y="96" font-size="41" font-weight="600" fill="#f2efe7" letter-spacing="1.4">技术实现</text>
+    <line x1="120" y1="134" x2="1680" y2="134" stroke="url(#techGoldRule)" stroke-width="1.4"/>
+
+    <g font-size="25">
+      <text x="120" y="194" font-family="{mono_stack}" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">01</text>
+      <text x="188" y="194" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">纯前端 MV3 离线运行。</tspan><tspan dx="6">基于 Chrome Manifest V3（仅</tspan><tspan dx="8" fill="#f0d284" font-family="{mono_stack}" font-size="23">activeTab</tspan><tspan dx="8">与</tspan><tspan dx="8" fill="#f0d284" font-family="{mono_stack}" font-size="23">scripting</tspan><tspan dx="8">权限），不联网、不抓包、不改接口；</tspan></text>
+      <text x="188" y="232" fill="#b7b0a4"><tspan>点击图标后注入隔离环境脚本</tspan><tspan dx="8" fill="#f0d284" font-family="{mono_stack}" font-size="23">runner.js</tspan><tspan dx="8">，直接读取内置本地题库</tspan><tspan dx="8" fill="#f0d284" font-family="{mono_stack}" font-size="23">bank.json</tspan><tspan dx="8">（209 题：单选 107 / 多选 102）。</tspan></text>
+
+      <text x="120" y="294" font-family="{mono_stack}" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">02</text>
+      <text x="188" y="294" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">纯 DOM 精准匹配与稳定采样。</tspan><tspan dx="6">直接读取页面题型、题干、选项与页码，不靠页码盲选、不做近似猜测；</tspan></text>
+      <text x="188" y="332" fill="#b7b0a4">仅在题干与全部选项文字一一对应时点选，并连续两次采样 DOM 选中态确认生效后再翻页。</text>
+
+      <text x="120" y="394" font-family="{mono_stack}" font-size="24" font-weight="600" fill="#e6c36e" opacity="0.92">03</text>
+      <text x="188" y="394" fill="#d9d3c8"><tspan fill="#f2efe7" font-weight="600">多重安全保护。</tspan><tspan dx="6">检测到切卷、切后台、弹窗或安全验证自动停止，Shadow DOM 悬浮条可随时中止，绝不点击交卷。</tspan></text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="120" y1="438" x2="1680" y2="438" stroke="url(#techSubRule)" stroke-width="1.2"/>
+
+    <!-- Section 2: 制作过程与交流 -->
+    <path d="{sub_sp_d}" fill="#e6c36e" opacity="0.90"/>
+    <text x="156" y="492" font-size="29" font-weight="600" fill="#e6c36e" letter-spacing="0.8">制作过程与交流</text>
+    <text x="120" y="544" font-size="24" fill="#d9d3c8">最初先手写了「导出题目」和「导入 TXT 自动填选」两个浏览器控制台脚本。由于部分题目给的答案比较特殊，</text>
+    <text x="120" y="584" font-size="24" fill="#d9d3c8"><tspan>连 AI 也难以完全做对，便借这两个脚本实打实跑了</tspan><tspan dx="8" fill="#f0d284" font-weight="600">18</tspan><tspan dx="8">轮自测，反复比对统计才整理出标准题库并封装成插件。</tspan></text>
+    <text x="120" y="636" font-size="24" fill="#ebe5da">本项目纯属个人从零独立制作，未参考其他同类项目；如果你有更好的技术实现思路，非常欢迎一起交流探讨。</text>
+
+    <!-- Section 3: 特别鸣谢 -->
+    <rect x="120" y="678" width="1560" height="76" rx="12" fill="#0d0e13"/>
+    <rect x="120" y="678" width="4.5" height="76" rx="2.25" fill="#e6c36e" opacity="0.92"/>
+    <text x="156" y="725" font-size="25" fill="#ebe5da"><tspan fill="#e6c36e" font-weight="600" letter-spacing="0.8">特别鸣谢</tspan><tspan dx="30">感谢原教评助手制作人公开的题库。</tspan></text>
+
+    <!-- Pointer to badges below -->
+    <path d="{foot_sp_d}" fill="#d8b768" opacity="0.72"/>
+    <text x="144" y="802" font-size="20" fill="#8e887d" letter-spacing="0.3">总题库原文、18 轮自测与答案记录、早期导出 / 填选脚本及交流入口见下方按钮。</text>
+  </g>
+</svg>
+"""
+    tech_path = out_dir / "tech-card.svg"
+    tech_path.write_text(svg, encoding="utf-8")
+    return tech_path
+
+
 # ---------------------------------------------------------------------------
 # Entrypoint
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="生成极简手绘干刷/炭笔风圣诞树 WebP 与 SVG（含纯黑曜石宽银幕横幅、暗金徽章与教程卡片）")
+    script_dir = Path(__file__).resolve().parent
+    repo_root = script_dir.parents[1]
+    parser = argparse.ArgumentParser(description="生成极简手绘干刷/炭笔风圣诞树、横幅、暗金徽章、教程卡片与技术说明卡片")
     parser.add_argument("--seed", type=int, default=20261225, help="随机种子（保证可复现）")
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(__file__).resolve().parent / "dist",
-        help="输出目录（默认 sketch-tree/dist）",
+        default=repo_root / "assets",
+        help="生产 SVG 输出目录（默认仓库根目录 assets/）",
+    )
+    parser.add_argument(
+        "--with-drafts",
+        action="store_true",
+        help="同时输出单色/竖版草稿到 scripts/artwork/drafts/",
     )
     args = parser.parse_args()
 
@@ -2833,57 +2968,62 @@ def main() -> None:
 
     print(f"[generate] 基础总笔画数: {len(strokes)}, 中文字幕轮廓数: {len(subtitle_loops)}, seed={args.seed}")
 
-    # Separate 2x supersampled alphas for tree vs dual-line text so WebP gets internal gold text sheen
-    tree_alpha_hi = _render_strokes_hi_alpha(tree_strokes, seed=args.seed, dust_specks=True)
-    letter_alpha_hi = _render_strokes_hi_alpha(letter_strokes, seed=args.seed + 111, dust_specks=False)
-    sub_alpha_hi = rasterize_loops_hi_alpha(subtitle_loops, seed=args.seed)
-    text_alpha_hi = np.clip(1.0 - (1.0 - letter_alpha_hi) * (1.0 - sub_alpha_hi), 0.0, 1.0)
-    combined_alpha_hi = np.clip(1.0 - (1.0 - tree_alpha_hi) * (1.0 - text_alpha_hi), 0.0, 1.0)
-    alpha_u8 = np.asarray(
-        Image.fromarray(np.clip(combined_alpha_hi * 255.0, 0, 255).astype(np.uint8), mode="L").resize(
-            (CANVAS_W, CANVAS_H), Image.Resampling.LANCZOS
-        ),
-        dtype=np.uint8,
-    )
-    light_webp = args.out_dir / "tree-light.webp"
-    dark_webp = args.out_dir / "tree-dark.webp"
-    save_webp(alpha_u8, COLOR_LIGHT_RGB, light_webp)
-    save_webp(alpha_u8, COLOR_DARK_RGB, dark_webp)
-
-    tree_grouped = build_svg_geometry(tree_strokes)
-    letter_grouped = build_svg_geometry(letter_strokes)
-    grouped = build_svg_geometry(strokes)
-    total_runs = sum(len(v) for v in grouped.values())
-    light_svg = args.out_dir / "tree-light.svg"
-    dark_svg = args.out_dir / "tree-dark.svg"
-    write_svg(grouped, COLOR_LIGHT_HEX, light_svg, subtitle_d=subtitle_d)
-    write_svg(grouped, COLOR_DARK_HEX, dark_svg, subtitle_d=subtitle_d)
-
-    # Printmaking foil-gold dark rounded card edition (NO snow!)
     gold_rng = np.random.default_rng(args.seed + 7001)
     gold_strokes = build_gold_filaments(star_ring, gold_rng)
     dust, glow_dots, sparkles = build_gold_dust(gold_strokes, gold_rng)
     gold_grouped = build_svg_geometry(gold_strokes)
     gold_runs = sum(len(v) for v in gold_grouped.values())
 
-    gold_webp = args.out_dir / "tree-gold-dark.webp"
-    gold_svg = args.out_dir / "tree-gold-dark.svg"
     banner_svg = args.out_dir / "tree-gold-banner.svg"
-    render_gold_dark_webp(
-        tree_alpha_hi, text_alpha_hi, gold_strokes, dust, glow_dots, sparkles, seed=args.seed, out_path=gold_webp
-    )
-    write_gold_dark_svg(
-        tree_grouped, letter_grouped, subtitle_loops, gold_strokes, dust, glow_dots, sparkles, out_path=gold_svg, seed=args.seed
-    )
     write_gold_banner_svg(
         strokes, subtitle_loops, gold_strokes, dust, glow_dots, sparkles, out_path=banner_svg, seed=args.seed
     )
-    badge_dl, badge_rel = write_dark_gold_badges(args.out_dir)
+    badges = write_dark_gold_badges(args.out_dir)
     tutorial_svg = write_tutorial_card_svg(args.out_dir)
+    tech_svg = write_tech_card_svg(args.out_dir)
 
-    print(f"[generate] SVG 基础笔丝片段数: {total_runs} | 金丝片段数: {gold_runs} | 金粉: {len(dust)} | 微光点: {len(glow_dots)} | 星芒: {len(sparkles)}")
-    for p in (light_webp, dark_webp, light_svg, dark_svg, gold_webp, gold_svg, banner_svg, badge_dl, badge_rel, tutorial_svg):
-        print(f"  -> {p.name}: {p.stat().st_size / 1024:.1f} KB")
+    outputs: list[Path] = [banner_svg, *badges, tutorial_svg, tech_svg]
+
+    if args.with_drafts:
+        draft_dir = script_dir / "drafts"
+        draft_dir.mkdir(parents=True, exist_ok=True)
+        tree_alpha_hi = _render_strokes_hi_alpha(tree_strokes, seed=args.seed, dust_specks=True)
+        letter_alpha_hi = _render_strokes_hi_alpha(letter_strokes, seed=args.seed + 111, dust_specks=False)
+        sub_alpha_hi = rasterize_loops_hi_alpha(subtitle_loops, seed=args.seed)
+        text_alpha_hi = np.clip(1.0 - (1.0 - letter_alpha_hi) * (1.0 - sub_alpha_hi), 0.0, 1.0)
+        combined_alpha_hi = np.clip(1.0 - (1.0 - tree_alpha_hi) * (1.0 - text_alpha_hi), 0.0, 1.0)
+        alpha_u8 = np.asarray(
+            Image.fromarray(np.clip(combined_alpha_hi * 255.0, 0, 255).astype(np.uint8), mode="L").resize(
+                (CANVAS_W, CANVAS_H), Image.Resampling.LANCZOS
+            ),
+            dtype=np.uint8,
+        )
+        light_webp = draft_dir / "tree-light.webp"
+        dark_webp = draft_dir / "tree-dark.webp"
+        save_webp(alpha_u8, COLOR_LIGHT_RGB, light_webp)
+        save_webp(alpha_u8, COLOR_DARK_RGB, dark_webp)
+
+        tree_grouped = build_svg_geometry(tree_strokes)
+        letter_grouped = build_svg_geometry(letter_strokes)
+        grouped = build_svg_geometry(strokes)
+        light_svg = draft_dir / "tree-light.svg"
+        dark_svg = draft_dir / "tree-dark.svg"
+        write_svg(grouped, COLOR_LIGHT_HEX, light_svg, subtitle_d=subtitle_d)
+        write_svg(grouped, COLOR_DARK_HEX, dark_svg, subtitle_d=subtitle_d)
+
+        gold_webp = draft_dir / "tree-gold-dark.webp"
+        gold_svg = draft_dir / "tree-gold-dark.svg"
+        render_gold_dark_webp(
+            tree_alpha_hi, text_alpha_hi, gold_strokes, dust, glow_dots, sparkles, seed=args.seed, out_path=gold_webp
+        )
+        write_gold_dark_svg(
+            tree_grouped, letter_grouped, subtitle_loops, gold_strokes, dust, glow_dots, sparkles, out_path=gold_svg, seed=args.seed
+        )
+        outputs.extend([light_webp, dark_webp, light_svg, dark_svg, gold_webp, gold_svg])
+
+    print(f"[generate] 金丝片段数: {gold_runs} | 金粉: {len(dust)} | 微光点: {len(glow_dots)} | 星芒: {len(sparkles)}")
+    for p in outputs:
+        print(f"  -> {p.relative_to(repo_root)}: {p.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":

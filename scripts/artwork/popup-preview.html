@@ -134,7 +134,7 @@
 </head>
 <body>
   <h1>MerryChristmas 插件新版 UI · 多状态实时预览</h1>
-  <p class="sub">直接加载真实的 ../MerryChristmas/popup.css 与动态 ../MerryChristmas/fir.svg（未改动任何插件业务逻辑）</p>
+  <p class="sub">直接加载真实的 ../../MerryChristmas/popup.css 与动态 ../../MerryChristmas/fir.svg（未改动任何插件业务逻辑）</p>
 
   <main class="grid" id="grid"></main>
 
@@ -154,17 +154,17 @@
         <div class="bar light">
           <span>Chrome 浅色工具栏（#f1f3f4）</span>
           <span class="bar-icons">
-            <img src="../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
-            <img src="../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
-            <img src="../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
+            <img src="../../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
+            <img src="../../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
+            <img src="../../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
           </span>
         </div>
         <div class="bar dark">
           <span>Chrome 深色工具栏（#202124）</span>
           <span class="bar-icons">
-            <img src="../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
-            <img src="../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
-            <img src="../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
+            <img src="../../MerryChristmas/icon32.png" width="24" height="24" alt="圣诞帽 24px">
+            <img src="../../MerryChristmas/icon16.png" width="16" height="16" alt="圣诞帽 16px">
+            <img src="../../MerryChristmas/icon128.png" width="40" height="40" alt="圣诞帽 40px">
           </span>
         </div>
       </div>
@@ -219,8 +219,8 @@
       }
     ];
 
-    const cssBase = new URL('../MerryChristmas/popup.css', location.href).href;
-    const firBase = new URL('../MerryChristmas/fir.svg', location.href).href;
+    const cssBase = new URL('../../MerryChristmas/popup.css', location.href).href;
+    const firBase = new URL('../../MerryChristmas/fir.svg', location.href).href;
     const grid = document.getElementById('grid');
 
     for (const s of states) {

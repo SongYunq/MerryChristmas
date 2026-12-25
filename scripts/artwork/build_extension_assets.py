@@ -2,11 +2,11 @@
 """Generate MerryChristmas extension visual assets in obsidian #040406 + chalk #f2efe7 + champagne gold #e6c36e.
 
 Outputs:
-  - ../MerryChristmas/fir.svg         (compact transparent animated dry-brush tree for popup)
-  - ./dist/icon-hat-hi.svg            (detailed Santa hat master for 48px & 128px)
-  - ./dist/icon-hat-sm.svg            (optically bolded Santa hat master for 16px & 32px)
+  - ../../MerryChristmas/fir.svg      (compact transparent animated dry-brush tree for popup)
+  - ./masters/icon-hat-hi.svg         (detailed Santa hat master for 48px & 128px)
+  - ./masters/icon-hat-sm.svg         (optically bolded Santa hat master for 16px & 32px)
 
-Reuses sketch-tree/generate.py dry-brush geometry; stdlib + NumPy only.
+Reuses scripts/artwork/generate.py dry-brush geometry; stdlib + NumPy only.
 """
 
 from __future__ import annotations
@@ -18,9 +18,9 @@ from pathlib import Path
 import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parents[1]
 EXT_DIR = REPO_ROOT / "MerryChristmas"
-DIST_DIR = SCRIPT_DIR / "dist"
+DIST_DIR = SCRIPT_DIR / "masters"
 
 sys.path.insert(0, str(SCRIPT_DIR))
 import generate as gen  # noqa: E402

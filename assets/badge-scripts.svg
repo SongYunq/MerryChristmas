@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 38" width="206" height="38" role="img" aria-label="导出 / 填选脚本">
+  <title>导出 / 填选脚本</title>
+  <rect x="0.75" y="0.75" width="204.5" height="36.5" rx="18.25" fill="#040406" stroke="#e6c36e" stroke-opacity="0.36" stroke-width="1.2"/>
+  <g transform="translate(24, 11)" fill="none" stroke="#e6c36e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 3.5L1.5 8 5 12.5"/>
+    <path d="M10.5 3.5L14 8l-3.5 4.5"/>
+  </g>
+  <text x="116" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#e8e2d5" letter-spacing="0.3">导出 / 填选脚本</text>
+</svg>
